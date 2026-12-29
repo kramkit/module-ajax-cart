@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="kramkit" translate="label" sortOrder="510"><label>KramKit</label></tab>
+        <section id="kramkit_ajaxcart" translate="label" sortOrder="180" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>AJAX Cart &amp; Quick View</label>
+            <tab>kramkit</tab>
+            <resource>KramKit_AjaxCart::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Storefront</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Quick View</label>
+                    <comment>Start with one store view. Existing product links and cart buttons stay in place.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="category" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show on Category Pages</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="search" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show on Search Results</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="product_lists" translate="label comment" type="select" sortOrder="32" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show on Related Products and Upsells</label>
+                    <comment>Add Quick view to eligible recommendation cards on product pages.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="widgets" translate="label comment" type="select" sortOrder="34" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show in CMS Product Widgets</label>
+                    <comment>Enable catalog product widgets on the home page and CMS pages.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="allow_add" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Allow Add to Cart in Quick View</label>
+                    <comment>Turn off for preview only. Products requiring a more detailed selection always open on the product page.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="reviews" translate="label comment" type="select" sortOrder="45" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Product Rating and Review Count</label>
+                    <comment>Use the current store view's public Magento review summary. Products without reviews show no review link.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="navigation" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Previous and Next Products</label>
+                    <comment>Shoppers can browse the current results without closing Quick View.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="drawer" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Cart Drawer</label>
+                    <comment>Show the saved cart after adding an item. Shoppers can review, change quantities and remove lines from Quick View. Requires Allow Add to Cart in Quick View.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="minicart" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Open Theme Minicart</label>
+                    <comment>Use the theme minicart after adding a product. The cart drawer takes priority when enabled.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="category_after_add" translate="label comment" type="select" sortOrder="74" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>After Adding from a Category</label>
+                    <comment>Override the drawer and minicart settings for category pages. Requires quick purchases.</comment>
+                    <source_model>KramKit\AjaxCart\Model\Config\AfterAdd</source_model>
+                </field>
+                <field id="search_after_add" translate="label comment" type="select" sortOrder="76" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>After Adding from Search</label>
+                    <comment>Override the drawer and minicart settings for search results. Requires quick purchases.</comment>
+                    <source_model>KramKit\AjaxCart\Model\Config\AfterAdd</source_model>
+                </field>
+                <field id="product_lists_after_add" translate="label comment" type="select" sortOrder="77" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>After Adding from Related Products or Upsells</label>
+                    <comment>Choose the confirmation for product page lists.</comment>
+                    <source_model>KramKit\AjaxCart\Model\Config\AfterAdd</source_model>
+                </field>
+                <field id="widgets_after_add" translate="label comment" type="select" sortOrder="78" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>After Adding from a CMS Widget</label>
+                    <comment>Choose the confirmation for CMS product widgets.</comment>
+                    <source_model>KramKit\AjaxCart\Model\Config\AfterAdd</source_model>
+                </field>
+                <field id="coupons" translate="label comment" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Allow Coupons in the Drawer</label>
+                    <comment>Apply or remove a coupon and show the resulting Magento totals. Requires the cart drawer.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="suggestions" translate="label comment" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Cart Recommendations</label>
+                    <comment>Use Automatic Related Products when enabled for this cart. Otherwise use Magento cross-sells. Requires the cart drawer.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="quick_add" translate="label comment" type="select" sortOrder="92" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Allow One-Click Add from Recommendations</label>
+                    <comment>Show prices for eligible simple and virtual items. Shoppers can add one or select up to three together. Other recommendations keep Quick view.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="suggestions">1</field>
+                    </depends>
+                </field>
+                <field id="checkout" translate="label comment" type="select" sortOrder="95" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Offer Direct Checkout</label>
+                    <comment>Show a checkout link only when the current Magento cart and shopper are eligible.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="shortcuts" translate="label comment" type="select" sortOrder="97" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Show Wish List and Compare Actions</label>
+                    <comment>Use the product card actions for items without additional choices. The theme handles sign-in and navigation.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="events" translate="label comment" type="select" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Consented Storefront Events</label>
+                    <comment>Requires the merchant consent callback. No analytics service receives data from this module.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="palette" translate="label comment" type="select" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Button Color</label>
+                    <comment>Choose the Quick view accent for this store view.</comment>
+                    <source_model>KramKit\AjaxCart\Model\Config\Palette</source_model>
+                </field>
+                <field id="label" translate="label comment" type="text" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Quick View Button Text</label>
+                    <comment>Enter up to 48 characters. Leave blank to use the translated default.</comment>
+                    <validate>validate-length maximum-length-48</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

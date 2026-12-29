@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget id="kramkit_ajaxcart_product_link" class="KramKit\AjaxCart\Block\ProductLink" is_email_compatible="false">
+        <label translate="true">KramKit Quick View Product Link</label>
+        <description translate="true">Feature one product on a CMS page. Enable CMS product widgets in Quick View settings to add a preview button.</description>
+        <parameters>
+            <parameter name="id_path" xsi:type="block" required="true" visible="true">
+                <label translate="true">Featured Product</label>
+                <block class="Magento\Catalog\Block\Adminhtml\Product\Widget\Chooser">
+                    <data>
+                        <item name="button" xsi:type="array">
+                            <item name="open" xsi:type="string" translate="true">Choose a product</item>
+                        </item>
+                    </data>
+                </block>
+            </parameter>
+        </parameters>
+    </widget>
+</widgets>
