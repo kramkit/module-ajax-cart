@@ -1,0 +1,11 @@
+<?php
+/** @var \KramKit\AjaxCart\Block\ProductLink $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$label = trim((string)$block->getLabel());
+?>
+<?php if ($label !== ''): ?>
+    <span class="kk-featured">
+        <a class="product-item-link" data-product-id="<?= (int)$block->productId() ?>"
+           href="<?= $escaper->escapeUrl($block->getHref()) ?>"><?= $escaper->escapeHtml($label) ?></a>
+    </span>
+<?php endif; ?>

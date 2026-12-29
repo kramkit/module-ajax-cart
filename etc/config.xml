@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <kramkit_ajaxcart>
+            <general>
+                <enabled>0</enabled>
+                <category>1</category>
+                <search>1</search>
+                <widgets>0</widgets>
+                <product_lists>0</product_lists>
+                <checkout>0</checkout>
+                <shortcuts>0</shortcuts>
+                <palette>forest</palette>
+                <widgets_after_add>default</widgets_after_add>
+                <product_lists_after_add>default</product_lists_after_add>
+                <allow_add>1</allow_add>
+                <reviews>0</reviews>
+                <navigation>1</navigation>
+                <drawer>0</drawer>
+                <minicart>0</minicart>
+                <category_after_add>default</category_after_add>
+                <search_after_add>default</search_after_add>
+                <coupons>0</coupons>
+                <suggestions>0</suggestions>
+                <quick_add>0</quick_add>
+                <events>0</events>
+            </general>
+        </kramkit_ajaxcart>
+    </default>
+</config>

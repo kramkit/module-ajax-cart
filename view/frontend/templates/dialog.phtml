@@ -1,0 +1,213 @@
+<?php
+/** @var \KramKit\AjaxCart\Block\Launcher $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+if (!$block->isActive()) {
+    return;
+}
+$settings = $block->options();
+$palette = $settings->palette();
+?>
+<link rel="stylesheet"
+      href="<?= $escaper->escapeUrl($block->getViewFileUrl('KramKit_AjaxCart::css/quick-view.css')) ?>">
+<template id="kk-quick-trigger">
+    <button class="kk-quick-open" type="button" aria-haspopup="dialog" aria-controls="kk-quick"
+            data-kk-color="<?= $escaper->escapeHtmlAttr($palette) ?>">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+             stroke-width="1.7" aria-hidden="true" focusable="false">
+            <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/>
+        </svg>
+        <?= $escaper->escapeHtml($settings->triggerLabel()) ?>
+    </button>
+</template>
+<dialog id="kk-quick" aria-labelledby="kk-quick-name"
+        data-kk-color="<?= $escaper->escapeHtmlAttr($palette) ?>"
+        data-placement="<?= $escaper->escapeHtmlAttr($block->placement()) ?>"
+        data-position-label="<?= $escaper->escapeHtmlAttr(__('Product %1 of %2')) ?>"
+        data-remove-label="<?= $escaper->escapeHtmlAttr(__('Remove %1 from your cart?')) ?>"
+        <?php if ($settings->canAdd()): ?>
+            data-variant-script="<?= $escaper->escapeUrl($block->getViewFileUrl('KramKit_AjaxCart::js/variants.js')) ?>"
+            data-cart-script="<?= $escaper->escapeUrl($block->getViewFileUrl('KramKit_AjaxCart::js/cart.js')) ?>"
+        <?php endif; ?>
+        data-field-script="<?= $escaper->escapeUrl($block->getViewFileUrl('KramKit_AjaxCart::js/product-fields.js')) ?>"
+        data-currency="<?= $escaper->escapeHtmlAttr($block->currency()) ?>"
+        data-minicart="<?= (int)$block->minicart() ?>"
+        data-events="<?= (int)$block->options()->events() ?>"
+        data-rules="<?= $escaper->escapeHtmlAttr(__('Minimum %1 · Order in multiples of %2 · Maximum %3')) ?>"
+        data-tier="<?= $escaper->escapeHtmlAttr(__('%1 or more at %2 each')) ?>"
+        data-choose="<?= $escaper->escapeHtmlAttr(__('Choose at least one option.')) ?>"
+        data-applied="<?= $escaper->escapeHtmlAttr(__('Coupon applied')) ?>"
+        data-cleared="<?= $escaper->escapeHtmlAttr(__('Coupon removed')) ?>"
+        data-none="<?= $escaper->escapeHtmlAttr(__('None')) ?>"
+        data-downloads="<?= $escaper->escapeHtmlAttr(__('Downloads')) ?>"
+        data-optional="<?= $escaper->escapeHtmlAttr(__('Optional')) ?>"
+        data-manage="<?= $escaper->escapeUrl($block->getUrl('kkquickview/cart/manage')) ?>"
+        data-checking="<?= $escaper->escapeHtmlAttr(__('Checking your saved cart…')) ?>"
+        data-saving="<?= $escaper->escapeHtmlAttr(__('Saving your changes…')) ?>"
+        data-updated="<?= $escaper->escapeHtmlAttr(__('Quantity updated')) ?>"
+        data-removed="<?= $escaper->escapeHtmlAttr(__('Item removed')) ?>"
+        data-changed="<?= $escaper->escapeHtmlAttr(__('The price changed. Review it and add again to accept.')) ?>"
+        data-conflict="<?= $escaper->escapeHtmlAttr(__('Your cart changed. Review the latest quantities.')) ?>"
+        data-session="<?= $escaper->escapeHtmlAttr(__('Your session expired. Reload this page to continue.')) ?>"
+        data-decrease="<?= $escaper->escapeHtmlAttr(__('Decrease quantity')) ?>"
+        data-increase="<?= $escaper->escapeHtmlAttr(__('Increase quantity')) ?>"
+        data-not-saved="<?= $escaper->escapeHtmlAttr(__('The previous change was not saved. Check your cart.')) ?>"
+        data-reset="<?= $escaper->escapeHtmlAttr(__('Reset options')) ?>"
+        data-reselect="<?= $escaper->escapeHtmlAttr(__('Choose %1 again for this combination.')) ?>"
+        data-quantity-reset="<?= $escaper->escapeHtmlAttr(__('Quantity adjusted to %1 for this option.')) ?>"
+        data-quantity="<?= $escaper->escapeHtmlAttr(__('Quantity')) ?>"
+        data-in-cart="<?= $escaper->escapeHtmlAttr(__('In cart')) ?>"
+        data-empty="<?= $escaper->escapeHtmlAttr(__('Your cart is empty.')) ?>"
+        data-quick-add="<?= $escaper->escapeHtmlAttr(__('Add 1 · %1')) ?>"
+        <?php if ($block->hasDrawer()): ?>
+            data-variant="<?= $escaper->escapeHtmlAttr(__('Change variant')) ?>"
+            data-edit-fallback="<?= $escaper->escapeHtmlAttr(__('Use Edit options to change this item.')) ?>"
+            data-save-variant="<?= $escaper->escapeHtmlAttr(__('Save changes')) ?>"
+            data-variant-saved="<?= $escaper->escapeHtmlAttr(__('Cart item updated')) ?>"
+            data-variant-changed="<?= $escaper->escapeHtmlAttr(__('The price changed. Review the variant again.')) ?>"
+            data-pick="<?= $escaper->escapeHtmlAttr(__('Select two or more to add together.')) ?>"
+            data-include="<?= $escaper->escapeHtmlAttr(__('Select')) ?>"
+            data-selected="<?= $escaper->escapeHtmlAttr(__('%1 selected · %2 before discounts')) ?>"
+            data-add-selected="<?= $escaper->escapeHtmlAttr(__('Add selected')) ?>"
+        <?php endif; ?>
+        data-configure="<?= $escaper->escapeHtmlAttr(__('Edit options')) ?>"
+        data-offer-changed="<?= $escaper->escapeHtmlAttr(__('The price changed. Review the new offer.')) ?>"
+        data-recommended="<?= $escaper->escapeHtmlAttr(__('You may also like')) ?>"
+        data-update="<?= $escaper->escapeHtmlAttr(__('Update')) ?>"
+        data-remove="<?= $escaper->escapeHtmlAttr(__('Remove')) ?>"
+        data-confirm-remove="<?= $escaper->escapeHtmlAttr(__('Confirm removal')) ?>"
+        data-cancel="<?= $escaper->escapeHtmlAttr(__('Cancel')) ?>"
+        data-preview="<?= $escaper->escapeUrl($block->getUrl('kkquickview/product/preview')) ?>"
+        data-loading="<?= $escaper->escapeHtmlAttr(__('Loading product…')) ?>"
+        data-select="<?= $escaper->escapeHtmlAttr(__('Choose an option')) ?>"
+        data-photo="<?= $escaper->escapeHtmlAttr(__('Show photo %1')) ?>"
+        data-error="<?= $escaper->escapeHtmlAttr(__('Quick view is unavailable. Open the product page.')) ?>"
+        data-adding="<?= $escaper->escapeHtmlAttr(__('Adding to your cart…')) ?>"
+        data-added="<?= $escaper->escapeHtmlAttr(__('Added to your cart')) ?>"
+        data-rejected="<?= $escaper->escapeHtmlAttr(__('Check the quantity and options on the product page.')) ?>"
+        data-uncertain="<?= $escaper->escapeHtmlAttr(__('Update unconfirmed. Check your cart before retrying.')) ?>">
+    <div class="kk-bar">
+        <span><?= $escaper->escapeHtml(__('Quick view')) ?></span>
+        <?php if ($block->hasDrawer()): ?>
+            <button type="button" data-basket><?= $escaper->escapeHtml(__('Cart')) ?></button>
+        <?php endif; ?>
+        <?php if ($block->hasNavigation()): ?>
+            <div class="kk-nav">
+                <button type="button" data-prev
+                    aria-label="<?= $escaper->escapeHtmlAttr(__('Previous product')) ?>">&#8592;</button>
+                <span data-position aria-hidden="true"></span>
+                <button type="button" data-next
+                    aria-label="<?= $escaper->escapeHtmlAttr(__('Next product')) ?>">&#8594;</button>
+            </div>
+        <?php endif; ?>
+        <button type="button" data-close autofocus
+                    aria-label="<?= $escaper->escapeHtmlAttr(__('Close quick view')) ?>">&#215;</button>
+    </div>
+    <?php if ($block->hasDrawer()): ?>
+        <section class="kk-drawer" hidden>
+            <header>
+                <button type="button" data-return>&#8592; <?= $escaper->escapeHtml(__('Back to product')) ?></button>
+                <button type="button" data-close
+                        aria-label="<?= $escaper->escapeHtmlAttr(__('Close cart')) ?>">&#215;</button>
+            </header>
+            <h2 id="kk-cart-name" tabindex="-1"><?= $escaper->escapeHtml(__('Your cart')) ?></h2>
+            <div role="status" data-feedback aria-atomic="true" tabindex="-1"></div>
+            <div data-lines role="region" aria-labelledby="kk-cart-name" tabindex="0"></div>
+            <footer>
+                <?php if ($block->options()->coupons()): ?>
+                    <div data-promotion hidden>
+                        <form data-coupon>
+                            <input type="text" name="code" maxlength="255" autocomplete="off" required
+                                   aria-label="<?= $escaper->escapeHtmlAttr(__('Coupon code')) ?>"
+                                   placeholder="<?= $escaper->escapeHtmlAttr(__('Coupon code')) ?>">
+                            <button type="submit"><?= $escaper->escapeHtml(__('Apply')) ?></button>
+                        </form>
+                        <div data-applied-code hidden>
+                            <strong></strong>
+                            <button type="button"><?= $escaper->escapeHtml(__('Remove coupon')) ?></button>
+                        </div>
+                    </div>
+                <?php endif; ?>
+                <div data-totals hidden>
+                    <div><?= $escaper->escapeHtml(__('Subtotal')) ?><span data-subtotal></span></div>
+                    <div hidden><?= $escaper->escapeHtml(__('Discount')) ?><span data-discount></span></div>
+                    <div hidden data-free><?= $escaper->escapeHtml(__('Free shipping selected')) ?></div>
+                    <div><?= $escaper->escapeHtml(__('Estimated total')) ?><strong data-total></strong></div>
+                </div>
+                <?php if ($settings->checkout()): ?>
+                    <a class="kk-primary" data-checkout hidden
+                       href="<?= $escaper->escapeUrl($block->getUrl('checkout', ['_secure' => true])) ?>">
+                        <?= $escaper->escapeHtml(__('Proceed to checkout')) ?>
+                    </a>
+                <?php endif; ?>
+                <a class="kk-primary" href="<?= $escaper->escapeUrl($block->getUrl('checkout/cart')) ?>">
+                    <?= $escaper->escapeHtml(__('View full cart')) ?>
+                </a>
+                <button type="button" data-close><?= $escaper->escapeHtml(__('Continue shopping')) ?></button>
+            </footer>
+        </section>
+    <?php endif; ?>
+    <div class="kk-body" role="region" aria-labelledby="kk-quick-name" tabindex="0">
+        <div class="kk-media">
+            <img data-main alt="" width="480" height="480" decoding="async">
+            <p data-no-photo hidden><?= $escaper->escapeHtml(__('No photo for this option')) ?></p>
+            <div data-gallery></div>
+        </div>
+        <div class="kk-info">
+            <h2 id="kk-quick-name" tabindex="-1" aria-live="polite" aria-describedby="kk-position"></h2>
+            <span class="kk-sr" id="kk-position"></span>
+            <?php if ($settings->reviews()): ?>
+                <a data-reviews hidden
+                   data-rating="<?= $escaper->escapeHtmlAttr(__('%1 out of 5')) ?>"
+                   data-single="<?= $escaper->escapeHtmlAttr(__('1 review')) ?>"
+                   data-many="<?= $escaper->escapeHtmlAttr(__('%1 reviews')) ?>"></a>
+            <?php endif; ?>
+            <strong data-price aria-live="polite"></strong>
+            <p data-description></p>
+            <form hidden method="post" action="<?= $escaper->escapeUrl($block->getUrl('checkout/cart/add')) ?>">
+                <div data-fields></div>
+                <div id="kk-breaks" data-breaks></div>
+                <div class="kk-purchase">
+                    <div data-order-quantity>
+                        <label for="kk-qty"><?= $escaper->escapeHtml(__('Quantity')) ?></label>
+                        <input type="number" inputmode="numeric" id="kk-qty" name="qty" required
+                               aria-describedby="kk-limits kk-breaks kk-status">
+                    </div>
+                    <button class="kk-primary" type="submit"><?= $escaper->escapeHtml(__('Add to cart')) ?></button>
+                </div>
+                <small id="kk-limits" data-limits hidden></small>
+            </form>
+            <p data-fallback hidden><?= $escaper->escapeHtml(__('See the product page for purchase options.')) ?></p>
+            <div id="kk-status" data-status role="status" aria-atomic="true" tabindex="-1"></div>
+            <div data-confirm hidden>
+                <?php if ($settings->checkout()): ?>
+                    <a class="kk-primary" data-checkout hidden
+                       href="<?= $escaper->escapeUrl($block->getUrl('checkout', ['_secure' => true])) ?>">
+                        <?= $escaper->escapeHtml(__('Proceed to checkout')) ?>
+                    </a>
+                <?php endif; ?>
+                <a class="kk-primary" href="<?= $escaper->escapeUrl($block->getUrl('checkout/cart')) ?>">
+                    <?= $escaper->escapeHtml(__('View cart')) ?>
+                </a>
+                <button type="button" data-close><?= $escaper->escapeHtml(__('Continue shopping')) ?></button>
+            </div>
+            <?php if ($settings->shortcuts()): ?>
+                <div data-shortcuts hidden>
+                    <button type="button" data-native="wishlist"
+                            data-url="<?= $escaper->escapeUrl($block->getUrl('wishlist/index/add')) ?>">
+                        <?= $escaper->escapeHtml(__('Add to Wish List')) ?>
+                    </button>
+                    <button type="button" data-native="compare"
+                            data-url="<?= $escaper->escapeUrl($block->getUrl('catalog/product_compare/add')) ?>">
+                        <?= $escaper->escapeHtml(__('Add to Compare')) ?>
+                    </button>
+                </div>
+            <?php endif; ?>
+            <a data-details><?= $escaper->escapeHtml(__('View full details')) ?> &#8599;</a>
+        </div>
+    </div>
+</dialog>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [
+    'src' => $block->getViewFileUrl('KramKit_AjaxCart::js/quick-view.js'),
+    'defer' => 'defer'
+], '', false) ?>
