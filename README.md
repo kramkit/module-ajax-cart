@@ -1,18 +1,19 @@
 # KramKit AJAX Cart & Quick View
 
-**Release candidate 1.3.0-rc.1.** Evaluate on an isolated Magento store and verify a supported platform dependency lock with security checks enabled.
+**Release candidate 1.3.0-rc.2.** Evaluate on an isolated Magento store with Composer security checks enabled. Merchant and assistive technology acceptance is pending.
 
-**1.3.0-rc.1 · Magento Open Source 2.4.9**
+**1.3.0-rc.2 · Magento Open Source**
 
 Shoppers can inspect an item, browse the next result, select a variant and add a quantity while staying on the current listing. Existing product links and storefront add buttons keep their normal behavior. Magento validates and saves purchases. An optional side drawer shows the saved lines, selected options, quantities, subtotal and estimated total. Shoppers can switch a saved variant, edit a quantity and add two or three recommended accessories together without leaving the listing.
 
 ## Install on a test store
 
-The local test environment runs Magento Open Source 2.4.9, PHP 8.4 and MySQL 8.4. Test the exact theme and extensions you use before wider rollout. This build is disabled by default. It adds no database tables, background jobs or external services.
+The verified Composer profile uses Magento Open Source 2.4.8-p5, PHP 8.4 and Adobe’s maintained JWT package `magento/magento-jwt-framework:2.0.3`. Apply the applicable Adobe security patches. Test the exact theme and extensions you use before wider rollout. This build is disabled by default. It adds no database tables, background jobs or external services.
 
-Copy the module files to `app/code/KramKit/AjaxCart` under an isolated Magento installation. The `composer.json` and `registration.php` files must sit directly in that directory. Check the dependencies in [composer.json](composer.json). Run the following from the Magento root under the application owner.
+Install the Composer package on an isolated Magento installation. Run the following from the Magento root under the application owner. Review the dependencies in [composer.json](composer.json). For an archive installation, the `composer.json` and `registration.php` files must sit directly in `app/code/KramKit/AjaxCart`.
 
 ~~~sh
+composer require kramkit/module-ajax-cart:1.3.0-rc.2
 bin/magento module:enable KramKit_AjaxCart
 bin/magento setup:upgrade
 bin/magento setup:db:status
@@ -21,7 +22,7 @@ bin/magento setup:static-content:deploy -f en_US
 bin/magento cache:clean config layout block_html full_page
 ~~~
 
-For an upgrade from 0.1, 0.2, 1.0.0-rc.1, 1.0.0, 1.1.0 or 1.2.0, verify the Magento 2.4.9 component requirements in the manifest and replace the previous module files before running the deployment steps. Refresh static assets and page caches together. Reload the PHP workers or invalidate OPcache during the release switch so that compiled constructor metadata and loaded classes belong to the same release. This matters especially when upgrading in place from an archive that preserves timestamps. Earlier settings and cart items remain in place. Deploy all four compiled scripts, the stylesheet and the updated template together. Version 1.3.0 includes ready-to-serve assets. No Node build is required to install the module. Direct recommendation purchases default to off and require the drawer and recommendations. Stores already using one-click recommendations also receive group selection when two or more eligible items are available. Eligible configurable lines in the drawer gain a variant editor. Ratings also default to off. Each new placement inherits the store confirmation mode until configured. The featured link widget uses Magento Widget and a catalog URL rewrite. Keep a backup of the previous code and configuration. Do not install a second copy through Composer alongside an app/code copy.
+For an upgrade, verify the Magento component requirements in the manifest and update the previous module files before running the deployment steps. Refresh static assets and page caches together. Reload the PHP workers or invalidate OPcache during the release switch so that compiled constructor metadata and loaded classes belong to the same release. This matters especially when upgrading in place from an archive that preserves timestamps. Earlier settings and cart items remain in place. Deploy all four compiled scripts, the stylesheet and the updated template together. This candidate includes ready-to-serve assets. No Node build is required to install the module. Direct recommendation purchases default to off and require the drawer and recommendations. Stores already using one-click recommendations also receive group selection when two or more eligible items are available. Eligible configurable lines in the drawer gain a variant editor. Ratings also default to off. Each new placement inherits the store confirmation mode until configured. The featured link widget uses Magento Widget and a catalog URL rewrite. Keep a backup of the previous code and configuration. Do not install a second copy through Composer alongside an app/code copy.
 
 ## Try one store view
 
