@@ -1,6 +1,8 @@
 # KramKit AJAX Cart & Quick View
 
-**1.3.0 · Magento Open Source 2.4.9**
+**Release candidate 1.3.0-rc.1.** Evaluate on an isolated Magento store and verify a supported platform dependency lock with security checks enabled.
+
+**1.3.0-rc.1 · Magento Open Source 2.4.9**
 
 Shoppers can inspect an item, browse the next result, select a variant and add a quantity while staying on the current listing. Existing product links and storefront add buttons keep their normal behavior. Magento validates and saves purchases. An optional side drawer shows the saved lines, selected options, quantities, subtotal and estimated total. Shoppers can switch a saved variant, edit a quantity and add two or three recommended accessories together without leaving the listing.
 
