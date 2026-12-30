@@ -1,7 +1,8 @@
 # Release notes
 
-## 1.3.0 · 29 December 2026
+## 1.3.0-rc.1 · 2026-12-30
 
+- Public release candidate for evaluation in an isolated Magento store. Review the platform dependency advisories with security checks enabled before installation.
 * Change the color, size and quantity of a supported saved item in the drawer. Keep Magento’s editor for other options. Reject duplicate combinations and check the replacement against the saved cart.
 * Select two or three eligible recommendations, preview their combined price and add one unit of each with a single action. The existing one-click setting controls this feature.
 * Require the current cart version and displayed prices. Confirm every saved line and use the existing receipt check after a lost reply.
