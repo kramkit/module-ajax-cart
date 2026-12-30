@@ -1,5 +1,10 @@
 # Release notes
 
+## 1.3.0-rc.2 · 2026-12-30
+
+- Align the Magento Framework, Checkout and Quote requirements with the components shipped on Magento Open Source 2.4.8-p5.
+- Verify installation through Composer with the Adobe-maintained JWT provider and security checks enabled. Test the candidate on an isolated store before enabling the drawer.
+
 ## 1.3.0-rc.1 · 2026-12-30
 
 - Public release candidate for evaluation in an isolated Magento store. Review the platform dependency advisories with security checks enabled before installation.
