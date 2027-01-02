@@ -1,0 +1,20 @@
+{
+    "acl": "KramKit_AjaxCart::config",
+    "cache_types": ["block_html", "full_page"],
+    "fields": {
+        "show_review_summary": {
+            "path": "kramkit_ajaxcart/general/reviews",
+            "title": "Show product ratings and review counts in Quick View",
+            "scopes": ["default", "websites", "stores"],
+            "value": false,
+            "reason": "Keep the preview compact. Shoppers can still read published reviews on the product page."
+        },
+        "show_product_navigation": {
+            "path": "kramkit_ajaxcart/general/navigation",
+            "title": "Show previous and next products in Quick View",
+            "scopes": ["default", "websites", "stores"],
+            "value": true,
+            "reason": "Let shoppers browse the current list without closing the product preview."
+        }
+    }
+}

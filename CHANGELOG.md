@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.3.1-rc.1 · 2027-01-02
+
+Review Quick View ratings and review counts, and previous and next product navigation, from KramKit AI Assistant 0.1.2-rc.2. The profile covers default, website and store-view scope.
+
+Install this prerelease on staging and follow the [Assistant verification steps](README.md#review-settings-with-ai-assistant).
+
 ## 1.3.0-rc.2 · 2026-12-30
 
 - Align the Magento Framework, Checkout and Quote requirements with the components shipped on Magento Open Source 2.4.8-p5.
