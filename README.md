@@ -1,10 +1,16 @@
 # KramKit AJAX Cart & Quick View
 
-**Release candidate 1.3.0-rc.2.** Evaluate on an isolated Magento store with Composer security checks enabled. Merchant and assistive technology acceptance is pending.
+**Release candidate 1.3.1-rc.1.** Evaluate on an isolated Magento store with Composer security checks enabled. Merchant and assistive technology acceptance is pending.
 
-**1.3.0-rc.2 · Magento Open Source**
+**1.3.1-rc.1 · Magento Open Source**
 
 Shoppers can inspect an item, browse the next result, select a variant and add a quantity while staying on the current listing. Existing product links and storefront add buttons keep their normal behavior. Magento validates and saves purchases. An optional side drawer shows the saved lines, selected options, quantities, subtotal and estimated total. Shoppers can switch a saved variant, edit a quantity and add two or three recommended accessories together without leaving the listing.
+
+## Review settings with AI Assistant
+
+KramKit AI Assistant 0.1.2-rc.2 can help you review two Quick View settings. Show the product rating and review count, or let shoppers move to the previous and next products in the current listing. Both settings support default, website and store-view scope.
+
+On staging, select an enabled Quick View store view in **Stores → Configuration → KramKit → AJAX Cart & Quick View**. Open **Assistant → Settings**, select **AJAX Cart & Quick View**, then preview and apply a test change. Reload an eligible listing and check both the review link and navigation. Ratings require a published Magento review summary for the store view. Use **Undo this plan** and verify the original display.
 
 ## Install on a test store
 
@@ -13,7 +19,7 @@ The verified Composer profile uses Magento Open Source 2.4.8-p5, PHP 8.4 and Ado
 Install the Composer package on an isolated Magento installation. Run the following from the Magento root under the application owner. Review the dependencies in [composer.json](composer.json). For an archive installation, the `composer.json` and `registration.php` files must sit directly in `app/code/KramKit/AjaxCart`.
 
 ~~~sh
-composer require kramkit/module-ajax-cart:1.3.0-rc.2
+composer require kramkit/module-ajax-cart:1.3.1-rc.1
 bin/magento module:enable KramKit_AjaxCart
 bin/magento setup:upgrade
 bin/magento setup:db:status
