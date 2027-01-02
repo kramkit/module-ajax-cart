@@ -15,10 +15,10 @@ Composer blocked dependency resolution on a clean Magento Open Source 2.4.9 inst
 The Assistant is optional. To test this integration on staging, install the matching packages together from the Magento root. Follow the upgrade and cache steps below. Grant only the required Assistant and native configuration permissions. You can review settings locally without an AI account.
 
 ```sh
-composer require kramkit/module-ajax-cart:1.3.1 kramkit/module-ai-assistant:0.1.2 kramkit/module-core:0.1.2 --with-dependencies
+composer require kramkit/module-ajax-cart:1.3.1 kramkit/module-ai-assistant:^0.1.3 kramkit/module-core:0.1.2 --with-dependencies
 ```
 
-KramKit AI Assistant 0.1.2 can help you review two Quick View settings. Show the product rating and review count, or let shoppers move to the previous and next products in the current listing. Both settings support default, website and store-view scope.
+KramKit AI Assistant 0.1.3 can help you review two Quick View settings. Show the product rating and review count, or let shoppers move to the previous and next products in the current listing. Both settings support default, website and store-view scope.
 
 On staging, select an enabled Quick View store view in **Stores → Configuration → KramKit → AJAX Cart & Quick View**. Open **Assistant → Settings**, select **AJAX Cart & Quick View**, then preview and apply a test change. Reload an eligible listing and check both the review link and navigation. Ratings require a published Magento review summary for the store view. Use **Undo this plan** and verify the original display.
 
