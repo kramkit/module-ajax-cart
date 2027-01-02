@@ -1,20 +1,24 @@
 # KramKit AJAX Cart & Quick View
 
-**Release candidate 1.3.1-rc.1.** Evaluate on an isolated Magento store with Composer security checks enabled. Merchant and assistive technology acceptance is pending.
-
-**1.3.1-rc.1 · Magento Open Source**
+**1.3.1 · Stable release · Magento Open Source**
 
 Shoppers can inspect an item, browse the next result, select a variant and add a quantity while staying on the current listing. Existing product links and storefront add buttons keep their normal behavior. Magento validates and saves purchases. An optional side drawer shows the saved lines, selected options, quantities, subtotal and estimated total. Shoppers can switch a saved variant, edit a quantity and add two or three recommended accessories together without leaving the listing.
 
+## Release verification
+
+Release checks used a fresh Magento Open Source 2.4.8-p5 installation with Adobe patches, `magento/magento-jwt-framework` 2.0.3, PHP 8.4, MySQL 8.4, OpenSearch 3.10.1 and Composer 2.11.4. The checks used Magento Admin and Luma on an isolated store with seven KramKit modules. The PHP suite passed 316 tests and the JavaScript suite passed 63. The installed Assistant checks covered scoped configuration readback and revert.
+
+Composer blocked dependency resolution on a clean Magento Open Source 2.4.9 installation under its security policy for `predis/predis`. Composer security enforcement stayed enabled.
+
 ## Review settings with AI Assistant
 
-The Assistant is optional. To test this integration on staging, install the matching candidates together from the Magento root. Follow the upgrade and cache steps below. Grant only the required Assistant and native configuration permissions. You can review settings locally without an AI account.
+The Assistant is optional. To test this integration on staging, install the matching packages together from the Magento root. Follow the upgrade and cache steps below. Grant only the required Assistant and native configuration permissions. You can review settings locally without an AI account.
 
 ```sh
-composer require kramkit/module-ajax-cart:1.3.1-rc.1 kramkit/module-ai-assistant:0.1.2-rc.2 kramkit/module-core:0.1.2-rc.2 --with-dependencies
+composer require kramkit/module-ajax-cart:1.3.1 kramkit/module-ai-assistant:0.1.2 kramkit/module-core:0.1.2 --with-dependencies
 ```
 
-KramKit AI Assistant 0.1.2-rc.2 can help you review two Quick View settings. Show the product rating and review count, or let shoppers move to the previous and next products in the current listing. Both settings support default, website and store-view scope.
+KramKit AI Assistant 0.1.2 can help you review two Quick View settings. Show the product rating and review count, or let shoppers move to the previous and next products in the current listing. Both settings support default, website and store-view scope.
 
 On staging, select an enabled Quick View store view in **Stores → Configuration → KramKit → AJAX Cart & Quick View**. Open **Assistant → Settings**, select **AJAX Cart & Quick View**, then preview and apply a test change. Reload an eligible listing and check both the review link and navigation. Ratings require a published Magento review summary for the store view. Use **Undo this plan** and verify the original display.
 
@@ -25,7 +29,7 @@ The verified Composer profile uses Magento Open Source 2.4.8-p5, PHP 8.4 and Ado
 Install the Composer package on an isolated Magento installation. Run the following from the Magento root under the application owner. Review the dependencies in [composer.json](composer.json). For an archive installation, the `composer.json` and `registration.php` files must sit directly in `app/code/KramKit/AjaxCart`.
 
 ~~~sh
-composer require kramkit/module-ajax-cart:1.3.1-rc.1
+composer require kramkit/module-ajax-cart:1.3.1
 bin/magento module:enable KramKit_AjaxCart
 bin/magento setup:upgrade
 bin/magento setup:db:status
@@ -34,7 +38,7 @@ bin/magento setup:static-content:deploy -f en_US
 bin/magento cache:clean config layout block_html full_page
 ~~~
 
-For an upgrade, verify the Magento component requirements in the manifest and update the previous module files before running the deployment steps. Refresh static assets and page caches together. Reload the PHP workers or invalidate OPcache during the release switch so that compiled constructor metadata and loaded classes belong to the same release. This matters especially when upgrading in place from an archive that preserves timestamps. Earlier settings and cart items remain in place. Deploy all four compiled scripts, the stylesheet and the updated template together. This candidate includes ready-to-serve assets. No Node build is required to install the module. Direct recommendation purchases default to off and require the drawer and recommendations. Stores already using one-click recommendations also receive group selection when two or more eligible items are available. Eligible configurable lines in the drawer gain a variant editor. Ratings also default to off. Each new placement inherits the store confirmation mode until configured. The featured link widget uses Magento Widget and a catalog URL rewrite. Keep a backup of the previous code and configuration. Do not install a second copy through Composer alongside an app/code copy.
+For an upgrade, verify the Magento component requirements in the manifest and update the previous module files before running the deployment steps. Refresh static assets and page caches together. Reload the PHP workers or invalidate OPcache during the release switch so that compiled constructor metadata and loaded classes belong to the same release. This matters especially when upgrading in place from an archive that preserves timestamps. Earlier settings and cart items remain in place. Deploy all four compiled scripts, the stylesheet and the updated template together. This release includes ready-to-serve assets. No Node build is required to install the module. Direct recommendation purchases default to off and require the drawer and recommendations. Stores already using one-click recommendations also receive group selection when two or more eligible items are available. Eligible configurable lines in the drawer gain a variant editor. Ratings also default to off. Each new placement inherits the store confirmation mode until configured. The featured link widget uses Magento Widget and a catalog URL rewrite. Keep a backup of the previous code and configuration. Do not install a second copy through Composer alongside an app/code copy.
 
 ## Try one store view
 

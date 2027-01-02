@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.3.1 · 2027-01-02
+
+Use AI Assistant 0.1.2 to review Quick View ratings and review counts, and to control navigation to previous and next products in the current listing. Both settings support default, website and store-view scope.
+
+Release verification passed 316 PHP tests and 63 JavaScript tests. The installed integration checks covered scoped configuration readback and revert. See [release verification](README.md#release-verification) for the tested Magento stack.
+
 ## 1.3.1-rc.1 · 2027-01-02
 
 Review Quick View ratings and review counts, and previous and next product navigation, from KramKit AI Assistant 0.1.2-rc.2. The profile covers default, website and store-view scope.
